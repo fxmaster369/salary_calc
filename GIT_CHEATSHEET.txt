@@ -1,0 +1,404 @@
+================================================================================
+  GIT QUICK REFERENCE  —  fxmaster369/salary_calc
+  Truck Driver Salary Calculator (Go + Qt)
+================================================================================
+
+Repository URL (HTTPS):  https://github.com/fxmaster369/salary_calc.git
+Repository URL (SSH):    git@github.com:fxmaster369/salary_calc.git
+
+Project root (example):  ~/Coding\ Tests/salary_calc_go
+                         (adjust the cd path to wherever your files live)
+
+
+================================================================================
+  ONE-TIME SETUP (do once per machine)
+================================================================================
+
+# Set your identity — required before the first commit
+git config --global user.name  "Todor Andonov"
+git config --global user.email "fxvideo@gmail.com"
+
+# Check the current global config
+git config --global --list
+
+# Recommended: default branch name = main
+git config --global init.defaultBranch main
+
+# Optional: use a nicer diff color scheme
+git config --global color.ui auto
+
+# Optional: cache credentials for 1 hour (so you don't retype the token)
+git config --global credential.helper 'cache --timeout=3600'
+
+
+================================================================================
+  AUTHENTICATION  (GitHub requires a Personal Access Token, not a password)
+================================================================================
+
+# Create a token:  https://github.com/settings/tokens
+#   -> "Generate new token (classic)"
+#   -> scope: check "repo"
+#   -> copy the token (shown only once!)
+
+# When git push asks for a password, paste the TOKEN, not your GitHub password.
+
+# If you have GitHub CLI installed, easiest way:
+gh auth login
+#   -> HTTPS, login with browser, authorize
+
+
+================================================================================
+  FIRST-TIME PROJECT SETUP  (already done if repo is on GitHub)
+================================================================================
+
+cd "/path/to/salary_calc_go"
+
+# Initialize a new local repository
+git init
+
+# Rename the initial branch to "main" (GitHub default)
+git branch -M main
+
+# Stage all files (respects .gitignore)
+git add .
+
+# Make the first commit
+git commit -m "Initial commit: Truck Driver Salary Calculator v0.8-alpha"
+
+# Link the local repo to GitHub
+git remote add origin https://github.com/fxmaster369/salary_calc.git
+
+# Push and set "origin/main" as the upstream for future pushes
+git push -u origin main
+
+# Tag this version and push the tag
+git tag -a v0.8-alpha -m "v0.8-alpha release candidate"
+git push origin v0.8-alpha
+
+
+================================================================================
+  CLONE  (get a fresh copy of the repo elsewhere)
+================================================================================
+
+# Clone the whole repo
+git clone https://github.com/fxmaster369/salary_calc.git
+
+# Clone into a custom folder name
+git clone https://github.com/fxmaster369/salary_calc.git my_salary_app
+
+# Clone only the latest snapshot (no full history — faster)
+git clone --depth 1 https://github.com/fxmaster369/salary_calc.git
+
+
+================================================================================
+  DAILY WORKFLOW  (the 5 commands you'll use 90% of the time)
+================================================================================
+
+git status                  # See what changed / what's staged
+git diff                    # See unstaged line-by-line changes
+git add <file>              # Stage one file
+git add .                   # Stage everything (respects .gitignore)
+git commit -m "message"     # Commit staged changes
+git push                    # Upload commits to GitHub
+git pull                    # Download & merge latest from GitHub
+
+
+================================================================================
+  STAGING & COMMITTING  (more detail)
+================================================================================
+
+# Stage specific files
+git add salary_calc_qt.go README.md
+
+# Stage only parts of a file (interactive hunk selection)
+git add -p salary_calc_qt.go
+
+# Unstage a file (keeps changes in working dir)
+git restore --staged salary_calc_qt.go
+# (older syntax:  git reset HEAD salary_calc_qt.go)
+
+# Discard local changes to a file (DANGEROUS — irreversible)
+git restore salary_calc_qt.go
+# (older syntax:  git checkout -- salary_calc_qt.go)
+
+# Commit with a multi-line message
+git commit
+# (opens $EDITOR — write title, blank line, then body)
+
+# Amend the last commit (fix the message or add forgotten files)
+git add forgotten_file.go
+git commit --amend
+
+# Amend without changing the message
+git commit --amend --no-edit
+
+
+================================================================================
+  VIEWING HISTORY  (log, diff, blame)
+================================================================================
+
+git log                          # Full log
+git log --oneline                # One line per commit
+git log --oneline --graph --all  # Visual branch graph
+git log -5                       # Last 5 commits
+git log -- salary_calc_qt.go     # History of one file
+git log -p salary_calc_qt.go     # History + patches of one file
+
+git show <commit-hash>           # Show a specific commit
+git show v0.8-alpha              # Show a tag
+
+git diff                         # Unstaged changes
+git diff --staged                # Staged but not yet committed
+git diff HEAD~1                  # Compare with previous commit
+git diff main..feature           # Compare two branches
+
+git blame salary_calc_qt.go      # Who last touched each line
+
+
+================================================================================
+  BRANCHES
+================================================================================
+
+git branch                       # List local branches
+git branch -a                    # List local + remote branches
+git branch -v                    # With last commit hash & message
+
+git switch -c feature-xyz        # Create + switch to a new branch
+git switch main                  # Switch back to main
+# (older syntax:  git checkout -b feature-xyz  /  git checkout main)
+
+git branch -d feature-xyz        # Delete a merged branch
+git branch -D feature-xyz        # Force delete (unmerged)
+
+git merge feature-xyz            # Merge branch into current
+
+git push -u origin feature-xyz   # Push new branch & track it
+git push origin --delete feature-xyz   # Delete remote branch
+
+
+================================================================================
+  TAGS  (use for releases: v0.8-alpha, v0.9-beta, v1.0, …)
+================================================================================
+
+git tag                          # List tags
+git tag -l "v0.8*"               # Filter tags
+git show v0.8-alpha              # Show a tag's details
+
+# Annotated tag (recommended for releases — has author, date, message)
+git tag -a v0.8-alpha -m "v0.8-alpha release candidate"
+
+# Push a single tag
+git push origin v0.8-alpha
+
+# Push all local tags
+git push --tags
+
+# Delete a local tag
+git tag -d v0.8-alpha
+
+# Delete a remote tag
+git push origin :refs/tags/v0.8-alpha
+
+
+================================================================================
+  UNDOING THINGS
+================================================================================
+
+# Undo unstaged change to a file (DESTROYS uncommitted work)
+git restore salary_calc_qt.go
+
+# Undo staging (keeps working changes)
+git restore --staged salary_calc_qt.go
+
+# Undo last commit but keep changes staged
+git reset --soft HEAD~1
+
+# Undo last commit, keep changes unstaged
+git reset --mixed HEAD~1        # (same as: git reset HEAD~1)
+
+# Undo last commit AND discard changes (DESTRUCTIVE)
+git reset --hard HEAD~1
+
+# Revert a pushed commit with a new inverse commit (SAFE for shared branches)
+git revert <commit-hash>
+
+# Recover a "lost" commit found via reflog
+git reflog                      # shows history of HEAD movements
+git switch -c rescued <hash>    # or:  git reset --hard <hash>
+
+
+================================================================================
+  REMOTES  (a "remote" is a named URL — usually just "origin")
+================================================================================
+
+git remote -v                    # Show remotes and URLs
+git remote add origin <url>      # Add a new remote
+git remote set-url origin <url>  # Change existing URL (e.g. HTTPS -> SSH)
+git remote remove origin         # Remove a remote
+
+git fetch origin                 # Download new commits (does NOT merge)
+git pull                         # fetch + merge into current branch
+git pull --rebase                # fetch + rebase (cleaner linear history)
+
+git push                         # Push current branch (if upstream set)
+git push -u origin main          # First push of a branch + set upstream
+git push --force-with-lease      # Force-push SAFELY (aborts if remote moved)
+                                 # ← prefer this over bare --force
+
+
+================================================================================
+  REBASE  (rewrite your local history before pushing)
+================================================================================
+
+# Replay your local commits on top of freshly-fetched main
+git fetch origin
+git rebase origin/main
+
+# During a rebase conflict:
+#   - resolve conflicts in files
+#   - git add <file>
+#   - git rebase --continue
+# Or abandon the rebase entirely:
+git rebase --abort
+
+# Interactive rebase of last 3 commits (squash, reword, reorder, drop)
+git rebase -i HEAD~3
+
+
+================================================================================
+  STASH  (put work aside temporarily)
+================================================================================
+
+git stash                        # Save current changes, clean working dir
+git stash push -m "wip prefs"    # Save with a label
+git stash list                   # List stashes
+git stash show -p stash@{0}      # Inspect a stash
+git stash pop                    # Apply newest + remove from list
+git stash apply stash@{0}        # Apply without removing
+git stash drop stash@{0}         # Delete a stash
+
+
+================================================================================
+  .gitignore  (already created — reminder)
+================================================================================
+
+Ignored in this project:
+    salary_calc_qt              (compiled binary)
+    salary_calc_qt.exe
+    *.test, *.out, /dist/
+    .vscode/, .idea/, *.swp, *~, .DS_Store, Thumbs.db
+
+To ignore more, edit .gitignore, then:
+git rm --cached <file>          # forget a file previously tracked
+git add .gitignore
+git commit -m "chore: update .gitignore"
+
+
+================================================================================
+  RELEASES ON GITHUB
+================================================================================
+
+# Via the web (recommended):
+#   https://github.com/fxmaster369/salary_calc/releases/new
+#   -> pick tag v0.8-alpha
+#   -> paste release notes (Markdown)
+#   -> attach prebuilt binary/zip if desired
+#   -> Publish release
+
+# Via GitHub CLI:
+gh release create v0.8-alpha \
+    --title "Truck Driver Salary Calculator v0.8-alpha" \
+    --notes-file RELEASE_NOTES.md \
+    ./salary_calc-0.8-alpha-linux-amd64.zip
+
+gh release list                 # List releases
+gh release view v0.8-alpha      # Show one release
+gh release delete v0.8-alpha    # Delete a release
+
+
+================================================================================
+  VERSION BUMP CHECKLIST  (for v0.9, v1.0, …)
+================================================================================
+
+1. Edit salary_calc_qt.go:
+       AppVersion = "0.9"
+       AppStatus  = "Beta"
+       AppDate    = "2027-02-15"
+
+2. Edit README.md version badges & header line.
+
+3. Rebuild:
+       go build -ldflags "-s -w" -o salary_calc_qt salary_calc_qt.go
+
+4. Commit + push + tag:
+       git add salary_calc_qt.go README.md
+       git commit -m "Bump to v0.9 (beta)"
+       git push
+       git tag -a v0.9-beta -m "v0.9 beta"
+       git push origin v0.9-beta
+
+5. Create the GitHub release (web or gh CLI).
+
+
+================================================================================
+  TROUBLESHOOTING
+================================================================================
+
+PROBLEM: "Authentication failed" on push
+FIX:     GitHub needs a Personal Access Token, not your password.
+         Create one: https://github.com/settings/tokens
+         Then:  git config --global credential.helper 'cache --timeout=3600'
+
+PROBLEM: "Updates were rejected because the remote contains work..."
+FIX:     Remote moved ahead of you.
+         git pull --rebase
+         git push
+         (Only if you're SURE the remote is wrong: git push --force-with-lease)
+
+PROBLEM: You committed the binary by accident
+FIX:     git rm --cached salary_calc_qt
+         echo "salary_calc_qt" >> .gitignore
+         git commit -m "chore: untrack binary"
+
+PROBLEM: "fatal: not a git repository"
+FIX:     You're in the wrong folder.  cd into the project root that has .git/
+
+PROBLEM: Merge conflict
+FIX:     Open the conflicting files — you'll see <<<<<<< / ======= / >>>>>>>
+         Edit manually, remove markers, then:
+         git add <file>
+         git commit          (or git rebase --continue if rebasing)
+
+PROBLEM: Wrong global user.name / user.email
+FIX:     git config --global user.name  "Correct Name"
+         git config --global user.email "correct@email"
+         (only affects future commits — old commits keep old identity)
+
+PROBLEM: Want to see what you actually pushed (URLs, branches)
+FIX:     git remote -v
+         git branch -vv
+
+
+================================================================================
+  USEFUL ALIASES  (optional — put in ~/.gitconfig)
+================================================================================
+
+Run these once to add convenient shortcuts:
+
+git config --global alias.st  "status -sb"
+git config --global alias.co  "checkout"
+git config --global alias.br  "branch"
+git config --global alias.ci  "commit"
+git config --global alias.lg  "log --oneline --graph --decorate --all"
+git config --global alias.last "log -1 --stat"
+git config --global alias.unstage "restore --staged"
+
+After this you can type:
+    git st          instead of   git status -sb
+    git lg          instead of   git log --oneline --graph --decorate --all
+    git last        instead of   git log -1 --stat
+
+
+================================================================================
+  END — fxmaster369/salary_calc
+================================================================================
