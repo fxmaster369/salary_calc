@@ -12,5 +12,6 @@ salary_calc_qt.exe
 .idea/
 *.swp
 *~
+token
 .DS_Store
 Thumbs.db
