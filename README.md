@@ -1,3 +1,7 @@
+![Version](https://img.shields.io/badge/version-0.8--alpha-blue)
+![Status](https://img.shields.io/badge/status-release%20candidate-orange)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Platform](https://img.shields.io/badge/platform-Linux%20(KDE%2FWayland)-lightgrey)
 # Truck Driver Salary Calculator
 
 **Version 0.8 — Release Candidate**
