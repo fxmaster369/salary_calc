@@ -4,7 +4,7 @@
 ![Platform](https://img.shields.io/badge/platform-Linux%20(KDE%2FWayland)-lightgrey)
 # Truck Driver Salary Calculator
 
-**Version 0.8 — Release Candidate**
+**Version 0.81 — Release Candidate**
 **Date:** 2026-12-05
 **Author:** Todor Andonov — fxvideo@gmail.com
 
@@ -289,4 +289,4 @@ Bug reports, suggestions, and pull requests are welcome.
 
 ---
 
-*Version 0.8 (Release Candidate) — 2026-12-05*
+*Version 0.81 (Release Candidate) — 2026-12-05*

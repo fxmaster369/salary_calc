@@ -1,4 +1,4 @@
-## Truck Driver Salary Calculator — v0.8-alpha
+## Truck Driver Salary Calculator — v0.81-alpha
 
 **Release candidate.**
 
