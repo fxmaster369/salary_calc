@@ -1,0 +1,16 @@
+# Compiled binary
+salary_calc_qt
+salary_calc_qt.exe
+
+# Go build artifacts
+*.test
+*.out
+/dist/
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
