@@ -1,8 +1,10 @@
 # Truck Driver Salary Calculator · 0.91-beta
 
-English-language Linux desktop calculator by Todor Andonov. Built with Go,
+English-language Linux desktop calculator. Built with Go,
 MIQT v0.15.0, Qt 5 Widgets and SQLite. Uses the desktop's Qt style and palette.
 Light and dark appearance follow the installed Qt theme.
+
+Todor Andonov developed this project with AI coding assistance from OpenAI Codex.
 
 ## Build and run
 

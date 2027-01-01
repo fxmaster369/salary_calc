@@ -2,6 +2,7 @@
 
 - Moved basis pay to the monthly summary above additional pay and total.
 - Additional pay includes bonuses and subtracts deductions.
+- Credited OpenAI Codex for AI coding assistance in the About dialog and README.
 
 ## Truck Driver Salary Calculator — v0.90-beta · 2027-01-01
 

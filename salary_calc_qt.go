@@ -142,7 +142,7 @@ func newWindow(h *history, qs *qt.QSettings, now time.Time) (*app, error) {
 	a.cents.SetChecked(!qs.Contains("cents") || qs.Value("cents").ToBool())
 	bottom.AddWidget(a.cents.QWidget)
 	button(bottom, "About", "F1", func() {
-		qt.QMessageBox_Information(w.QWidget, "About", fmt.Sprintf("%s\n%s · %s\n%s\nGo + Qt (MIQT)", AppName, AppVersion, AppDate, AppAuthor))
+		qt.QMessageBox_Information(w.QWidget, "About", fmt.Sprintf("%s\n%s · %s\n%s\nGo + Qt (MIQT)\n\nDeveloped with AI coding assistance from OpenAI Codex.", AppName, AppVersion, AppDate, AppAuthor))
 	})
 	if qs.Contains("geometry") {
 		w.RestoreGeometry(qs.Value("geometry").ToByteArray())
