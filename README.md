@@ -1,4 +1,4 @@
-# Truck Driver Salary Calculator · 0.91-beta
+# Truck Driver Salary Calculator · 0.92-beta
 
 English-language Linux desktop calculator. Built with Go,
 MIQT v0.15.0, Qt 5 Widgets and SQLite. Uses the desktop's Qt style and palette.

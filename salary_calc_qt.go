@@ -12,7 +12,7 @@ import (
 
 const (
 	AppName    = "Truck Driver Salary Calculator"
-	AppVersion = "0.91-beta"
+	AppVersion = "0.92-beta"
 	AppDate    = "2027-01-01"
 	AppAuthor  = "Todor Andonov — fxvideo@gmail.com"
 )
