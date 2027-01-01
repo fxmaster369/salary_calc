@@ -1,3 +1,17 @@
+## Truck Driver Salary Calculator — v0.91-beta · 2027-01-01
+
+- Moved basis pay to the monthly summary above additional pay and total.
+- Additional pay includes bonuses and subtracts deductions.
+
+## Truck Driver Salary Calculator — v0.90-beta · 2027-01-01
+
+- Split calculation, storage, reports and Qt views into separate Go files.
+- Added bounded inputs, tests, native layouts, shortcuts, saved geometry and optional cents.
+- Added bonuses, deductions, received pay, differences and effective pay per km.
+- Added local SQLite employer profiles and monthly snapshots with historical rates.
+- Added clipboard reports, monthly PDF, annual CSV, totals and a monthly bar chart.
+- English only. Build with `go build -o salary_calc_qt .` and install SQLite alongside Qt 5.
+
 ## Truck Driver Salary Calculator — v0.81-alpha
 
 **Release candidate.**
